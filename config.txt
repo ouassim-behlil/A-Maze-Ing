@@ -1,0 +1,6 @@
+WIDTH=16
+HEIGHT=16
+ENTRY=0,2
+EXIT=15,15
+output_file=output.txt
+perfect=False
