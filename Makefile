@@ -4,13 +4,13 @@ install:
 	poetry install
 
 run:
-	poetry run python a_maze_ing.py config.txt
+	poetry run python3 a_maze_ing.py config.txt
 
 build:
 	poetry build
 
 debug:
-	poetry run python -m pdb main.py
+	poetry run python3 -m pdb main.py
 
 clean:
 	rm -rf **/__pycache__ __pycache__ .mypy_cache 

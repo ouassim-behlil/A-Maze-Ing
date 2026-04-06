@@ -127,11 +127,8 @@ class Parser:
             if keys["perfect"] not in ("True", "False"):
                 raise ValueError("Perfect must be True or False")
 
-            if "seed" in keys:
-                try:
-                    int(keys["seed"])
-                except Exception:
-                    raise ValueError("Seed value not valid")
+            if "seed" in keys and keys["seed"] == "":
+                raise ValueError("Seed value not valid")
 
             return True, keys
 

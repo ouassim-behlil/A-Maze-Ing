@@ -13,6 +13,7 @@ from typing import Optional
 import sys
 
 ConfigDict = dict[str, str]
+SeedValue = int | float | str | bytes | bytearray
 
 DEFAULT_SEED = 42
 _WALL_COLORS = [
@@ -129,7 +130,7 @@ def write_generation_output(maze: MazeGenerator, out_path: str) -> None:
 
 
 def generate(config: ConfigDict,
-             seed_override: Optional[int] = None,
+             seed_override: Optional[SeedValue] = None,
              show_visualization: bool = True) -> MazeGenerator:
     """Generate a maze from config and optionally print it.
 
@@ -150,7 +151,7 @@ def generate(config: ConfigDict,
     exit = parse_point(str(config['exit']))
     seed = seed_override
     if seed is None:
-        seed = int(config['seed']) if 'seed' in config else None
+        seed = config['seed'] if 'seed' in config else None
     perfect = True if config['perfect'] == 'True' else False
 
     if entry == exit:
@@ -179,10 +180,6 @@ def generate(config: ConfigDict,
     out = config['output_file']
     out_path = "output/" + out
     write_generation_output(m, out_path)
-
-    print(f"Generated maze written to output/{out}")
-    if seed is not None:
-        print(f"Seed used: {seed}")
 
     if show_visualization:
         # And print a visual representation
@@ -253,7 +250,7 @@ def main() -> None:
     """
     cfg = load_config()
     seed_stream = None
-    base_seed = int(cfg['seed']) if 'seed' in cfg else DEFAULT_SEED
+    base_seed = cfg['seed'] if 'seed' in cfg else DEFAULT_SEED
     seed_stream = random.Random(base_seed)
     maze = generate(cfg, seed_override=base_seed, show_visualization=False)
     show_path = False

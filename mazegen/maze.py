@@ -5,6 +5,8 @@ from .cell import Cell as _Cell, DIRS as _DIRS, ALL_WALLS as _ALL_WALLS
 from collections import deque
 from typing import Optional, Union
 
+SeedType = Union[int, float, str, bytes, bytearray]
+
 __all__ = ["MazeGenerator"]
 
 
@@ -25,7 +27,7 @@ class MazeGenerator():
 
     def __init__(self, width: int, height: int, entry: tuple[int, int],
                  exit: tuple[int, int],
-                 seed: Optional[Union[int | None]],
+                 seed: Optional[SeedType],
                  perfect: bool = True) -> None:
         """Initialize maze dimensions, endpoints, and generation settings.
 
