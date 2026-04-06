@@ -13,7 +13,7 @@ debug:
 	poetry run python -m pdb main.py
 
 clean:
-	rm -rf **/__pycache__ __pycache__ .mypy_cache .pytest_cache .ruff_cache .hypothesis .coverage
+	rm -rf **/__pycache__ __pycache__ .mypy_cache 
 
 lint:
 	poetry run flake8 .
